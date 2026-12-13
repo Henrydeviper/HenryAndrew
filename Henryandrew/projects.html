@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects | Henry Awene Andrew</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Sticky Top Navigation -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo">HA<span>.</span></a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="projects.html" class="active">Projects</a></li>
+          <li><a href="experience.html">Experience</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="assets/cv.pdf" class="btn btn-secondary btn-sm" download>Download CV</a>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menuToggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+        >
+          &#9776;
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <p class="section-label">Portfolio</p>
+        <h1>Engineering, AI &amp; Web Projects</h1>
+        <p>
+          A selection of Edge-AI hardware systems, responsive WordPress and Framer websites,
+          and Python tools built for real-world deployment.
+        </p>
+
+        <!-- Category Filter Buttons -->
+        <div class="filter-bar" role="group" aria-label="Filter projects by category">
+          <button type="button" class="filter-btn active" data-filter="all">All</button>
+          <button type="button" class="filter-btn" data-filter="ai-embedded">AI &amp; Embedded</button>
+          <button type="button" class="filter-btn" data-filter="web-dev">Web Development</button>
+          <button type="button" class="filter-btn" data-filter="python-tools">Python Tools</button>
+        </div>
+
+        <!-- Projects Grid -->
+        <div class="projects-grid" id="projectsGrid">
+          <!-- Project 1 -->
+          <article class="card project-card" data-category="ai-embedded">
+            <div>
+              <div class="project-thumb">
+                <span class="project-thumb-badge">EDGE-AI + HARDWARE</span>
+                <div class="project-thumb-code">
+                  ESP32-CAM &rarr; MobileNetV2 / YOLOv8<br />
+                  Solar Telemetry &amp; Web Monitoring Dashboard
+                </div>
+              </div>
+              <h3>AI-Enhanced Solar-Powered Multi-Grain Adaptive Storage System</h3>
+              <p>
+                Real-time mycotoxin and pest detection platform integrating Edge-AI vision
+                inference on ESP32-CAM hardware with solar power management and a live web
+                monitoring dashboard.
+              </p>
+              <div class="tag-list">
+                <span class="tag">MobileNetV2</span>
+                <span class="tag">YOLOv8</span>
+                <span class="tag">ESP32-CAM</span>
+                <span class="tag">Web Dashboard</span>
+              </div>
+            </div>
+            <div class="project-actions">
+              <a href="contact.html">Request Architecture Details &rarr;</a>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="card project-card" data-category="web-dev">
+            <div>
+              <div class="project-thumb">
+                <span class="project-thumb-badge">WEB &amp; CMS</span>
+                <div class="project-thumb-code">
+                  WordPress &bull; Elementor &bull; Framer<br />
+                  Responsive Layout &amp; Conversion Optimization
+                </div>
+              </div>
+              <h3>Responsive Business &amp; Service Websites</h3>
+              <p>
+                Custom multi-page business websites and landing pages engineered for fast load
+                speeds, mobile responsiveness, and clean content management across WordPress and
+                Framer.
+              </p>
+              <div class="tag-list">
+                <span class="tag">WordPress</span>
+                <span class="tag">Elementor</span>
+                <span class="tag">Framer</span>
+                <span class="tag">HTML/CSS/JS</span>
+              </div>
+            </div>
+            <div class="project-actions">
+              <a href="https://mytestweb.42web.io/?i=1" target="_blank" rel="noopener noreferrer">
+                View Previous Showcase &rarr;
+              </a>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="card project-card" data-category="python-tools">
+            <div>
+              <div class="project-thumb">
+                <span class="project-thumb-badge">PYTHON &amp; DESKTOP</span>
+                <div class="project-thumb-code">
+                  Python &bull; PyQt6 &bull; OpenCV &bull; ONNX<br />
+                  Automated Data &amp; Image Processing Pipelines
+                </div>
+              </div>
+              <h3>Python Automation &amp; Desktop Utilities</h3>
+              <p>
+                Lightweight Python scripts and PyQt6 desktop tools for batch image processing,
+                dataset preparation, ONNX model inference, and workflow automation.
+              </p>
+              <div class="tag-list">
+                <span class="tag">Python</span>
+                <span class="tag">PyQt6</span>
+                <span class="tag">OpenCV</span>
+                <span class="tag">ONNX Runtime</span>
+              </div>
+            </div>
+            <div class="project-actions">
+              <a href="contact.html">Inquire About Custom Scripts &rarr;</a>
+            </div>
+          </article>
+
+          <!-- Project 4 -->
+          <article class="card project-card" data-category="ai-embedded">
+            <div>
+              <div class="project-thumb">
+                <span class="project-thumb-badge">SIGNAL &amp; SIMULATION</span>
+                <div class="project-thumb-code">
+                  C++ &bull; Python &bull; SimPy &bull; SciPy<br />
+                  Embedded Control &amp; System Modeling
+                </div>
+              </div>
+              <h3>Embedded Control &amp; Discrete-Event Simulations</h3>
+              <p>
+                Hardware-software prototypes and simulation models built in C++ and Python
+                (SimPy, NumPy, SciPy) for digital signal processing, control systems, and
+                reliability analysis.
+              </p>
+              <div class="tag-list">
+                <span class="tag">C++</span>
+                <span class="tag">SimPy</span>
+                <span class="tag">NumPy</span>
+                <span class="tag">SciPy</span>
+              </div>
+            </div>
+            <div class="project-actions">
+              <a href="experience.html">See Engineering Background &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year">2026</span> Henry Awene Andrew. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="experience.html">Experience</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
