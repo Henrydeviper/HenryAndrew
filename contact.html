@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact | Henry Awene Andrew</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Sticky Top Navigation -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo">HA<span>.</span></a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="experience.html">Experience</a></li>
+          <li><a href="contact.html" class="active">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="assets/cv.pdf" class="btn btn-secondary btn-sm" download>Download CV</a>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menuToggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+        >
+          &#9776;
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <p class="section-label">Get In Touch</p>
+        <h1>Let&rsquo;s Work Together</h1>
+        <p>
+          Reach out for WordPress and Framer website builds, Python automation scripts,
+          Edge-AI and embedded engineering projects, or technical collaborations.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container contact-grid">
+        <!-- Left Column: Direct Contact & Social Links -->
+        <aside class="card">
+          <h2>Direct Channels</h2>
+          <p>Prefer direct communication? Use any of the channels below.</p>
+
+          <ul class="contact-info-list">
+            <li class="contact-info-item">
+              <span class="contact-label">Email</span>
+              <span class="contact-value" id="emailText">henryawene@gmail.com</span>
+            </li>
+            <li class="contact-info-item">
+              <span class="contact-label">Focus Areas</span>
+              <span class="contact-value">Edge-AI &bull; Python &bull; WordPress &bull; Framer</span>
+            </li>
+            <li class="contact-info-item">
+              <span class="contact-label">Background</span>
+              <span class="contact-value">B.Eng. Computer Engineering (FUTMINNA)</span>
+            </li>
+          </ul>
+
+          <div class="social-row">
+            <button type="button" class="btn btn-secondary btn-sm" id="copyEmailBtn">
+              Copy Email
+            </button>
+            <a
+              href="https://github.com/Henrydeviper"
+              class="btn btn-secondary btn-sm"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub
+            </a>
+            <a
+              href="https://www.linkedin.com/in/andrew-henry-212762367?utm_source=share_via&utm_content=profile&utm_medium=member_ios"
+              class="btn btn-secondary btn-sm"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              LinkedIn
+            </a>
+          </div>
+        </aside>
+
+        <!-- Right Column: Inquiry Form -->
+        <div class="card">
+          <h2>Send a Message</h2>
+          <p>
+            Share your project goals or inquiry below. On static GitHub Pages hosting, you can
+            connect this form to Formspree or use your email client directly.
+          </p>
+
+          <form id="contactForm" class="form-group" action="#" method="POST">
+            <div class="form-group">
+              <label for="name">Your Name</label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                class="form-control"
+                placeholder="Enter your name"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                class="form-control"
+                placeholder="you@example.com"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="projectType">Project Type</label>
+              <select id="projectType" name="projectType" class="form-control">
+                <option value="WordPress / Framer Website">WordPress / Framer Website</option>
+                <option value="Python Automation / Tooling">Python Automation / Tooling</option>
+                <option value="Edge-AI / Embedded Systems">Edge-AI / Embedded Systems</option>
+                <option value="Technical Writing / Collaboration">Technical Writing / Collaboration</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Project Details</label>
+              <textarea
+                id="message"
+                name="message"
+                class="form-control"
+                placeholder="Tell me about what you are building, your timeline, and key goals..."
+                required
+              ></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year">2026</span> Henry Awene Andrew. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="experience.html">Experience</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
