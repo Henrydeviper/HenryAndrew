@@ -65,18 +65,62 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 5. Contact Form Submission Handler
+  // 5. Contact Form Submission Handler (Live Formspree)
   const contactForm = document.getElementById("contactForm");
   const formStatus = document.getElementById("formStatus");
 
   if (contactForm && formStatus) {
-    contactForm.addEventListener("submit", (event) => {
+    contactForm.addEventListener("submit", async (event) => {
       event.preventDefault();
-      const nameInput = document.getElementById("name");
-      const senderName = nameInput ? nameInput.value.trim() : "there";
 
-      formStatus.textContent = `Thanks, ${senderName}! Your message draft is ready—connect this form to a static endpoint like Formspree or email directly to receive submissions live.`;
-      contactForm.reset();
+      const submitBtn = contactForm.querySelector('button[type="submit"]');
+      const originalBtnText = submitBtn ? submitBtn.textContent : "Send Message";
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Sending...";
+      }
+      formStatus.style.color = "var(--text-secondary)";
+      formStatus.textContent = "Sending your message...";
+
+      try {
+        const payload = new URLSearchParams(new FormData(contactForm));
+        const response = await fetch(contactForm.action, {
+          method: "POST",
+          body: payload,
+          headers: {
+            Accept: "application/json",
+            "Content-Type": "application/x-www-form-urlencoded"
+          }
+        });
+
+        const data = await response.json().catch(() => ({}));
+
+        if (response.ok) {
+          formStatus.style.color = "var(--status-live)";
+          formStatus.textContent =
+            "Message sent! Thank you for reaching out—I will get back to you soon.";
+          contactForm.reset();
+        } else {
+          const apiMessage =
+            Array.isArray(data.errors) && data.errors.length > 0
+              ? data.errors.map((err) => err.message).join(" ")
+              : data.error;
+
+          formStatus.style.color = "#f87171";
+          formStatus.textContent =
+            apiMessage ||
+            "Could not send message. Please try again or email henryawene@gmail.com directly.";
+        }
+      } catch {
+        formStatus.style.color = "#f87171";
+        formStatus.textContent =
+          "Network error while sending. Please check your connection, disable any ad/script blocker for local testing, or email henryawene@gmail.com directly.";
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalBtnText;
+        }
+      }
     });
   }
-});
